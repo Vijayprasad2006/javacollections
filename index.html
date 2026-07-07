@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Collections Framework - Master DSA & Leetcode</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-icon">LC</div>
+        <div class="brand-name">LeetDSA Java</div>
+      </div>
+      
+      <nav class="nav-links">
+        <li class="nav-item">
+          <a href="#" class="nav-link active" data-view="dashboard">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-view="collections">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            Core Collections
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-view="comparators">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            PQ & Comparators
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-view="visualizer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            DS Visualizer
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-view="conversions">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+            String & Char
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-view="quiz">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            Active Recall Quiz
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-view="handwritten">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            Handwritten Notes
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link" data-view="about">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            About Creator
+          </a>
+        </li>
+      </nav>
+      <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem;">
+        <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 2px;">Handwritten Notes</span>
+        <a href="/handwritten_notes.pdf" download="Java_DSA_Handwritten_Notes.pdf" class="btn btn-primary" style="font-size: 0.8rem; padding: 6px 10px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width:14px; height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Download PDF Notes
+        </a>
+      </div>
+
+      <div class="sidebar-footer" style="border-top: none; padding-top: 0;">
+        <p>Based on Handwritten Cheat Sheet</p>
+        <p>Created for DSA Leetcoders</p>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="main-content">
+      <!-- Header bar with search and stats -->
+      <header class="header-bar">
+        <div class="page-title-section">
+          <h1 id="view-title">Dashboard</h1>
+          <p id="view-subtitle">Master Java Collections framework for Leetcode & Interview preparation</p>
+        </div>
+        
+        <div class="header-actions">
+          <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" id="global-search" placeholder="Search methods (e.g. poll, put, contains)...">
+          </div>
+          <div class="badge-tag">
+            <span class="pulse-indicator"></span>
+            <span>7 Must-Remember DS</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- View: Dashboard -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="dashboard-grid">
+          <!-- Hero Card -->
+          <div class="glass-card hero-card">
+            <div class="hero-text">
+              <h2>Master the Java Collection Framework</h2>
+              <p>Accelerate your DSA solving on Leetcode. Learn the exact complexities, methods, conversions, and custom comparators that are frequently tested in interviews.</p>
+              <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="switchView('collections')">Start Learning</button>
+                <button class="btn btn-secondary" onclick="switchView('visualizer')">Play with Visualizer</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Column 1: Core Collections -->
+          <div class="glass-card" style="grid-column: span 1;">
+            <h3 style="margin-bottom: 1.5rem; font-weight: 700;">Core Collections (13 Structures)</h3>
+            <div class="imp-list-container" style="max-height: 520px; overflow-y: auto; padding-right: 6px;">
+              <div class="imp-item" onclick="selectCollectionAndOpen('ArrayList')">
+                <div class="imp-rank">1</div>
+                <div class="imp-info">
+                  <div class="imp-name">ArrayList</div>
+                  <div class="imp-tag">List</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('LinkedList')">
+                <div class="imp-rank">2</div>
+                <div class="imp-info">
+                  <div class="imp-name">LinkedList</div>
+                  <div class="imp-tag">List/Queue</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('Vector')">
+                <div class="imp-rank">3</div>
+                <div class="imp-info">
+                  <div class="imp-name">Vector</div>
+                  <div class="imp-tag">List</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('Stack')">
+                <div class="imp-rank">4</div>
+                <div class="imp-info">
+                  <div class="imp-name">Stack</div>
+                  <div class="imp-tag">List</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('HashSet')">
+                <div class="imp-rank">5</div>
+                <div class="imp-info">
+                  <div class="imp-name">HashSet</div>
+                  <div class="imp-tag">Set</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('LinkedHashSet')">
+                <div class="imp-rank">6</div>
+                <div class="imp-info">
+                  <div class="imp-name">LinkedHashSet</div>
+                  <div class="imp-tag">Set</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('TreeSet')">
+                <div class="imp-rank">7</div>
+                <div class="imp-info">
+                  <div class="imp-name">TreeSet</div>
+                  <div class="imp-tag">Set</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('PriorityQueue')">
+                <div class="imp-rank">8</div>
+                <div class="imp-info">
+                  <div class="imp-name">PriorityQueue</div>
+                  <div class="imp-tag">Queue</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('ArrayDeque')">
+                <div class="imp-rank">9</div>
+                <div class="imp-info">
+                  <div class="imp-name">ArrayDeque</div>
+                  <div class="imp-tag">Queue</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('HashMap')">
+                <div class="imp-rank">10</div>
+                <div class="imp-info">
+                  <div class="imp-name">HashMap</div>
+                  <div class="imp-tag">Map</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('LinkedHashMap')">
+                <div class="imp-rank">11</div>
+                <div class="imp-info">
+                  <div class="imp-name">LinkedHashMap</div>
+                  <div class="imp-tag">Map</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('TreeMap')">
+                <div class="imp-rank">12</div>
+                <div class="imp-info">
+                  <div class="imp-name">TreeMap</div>
+                  <div class="imp-tag">Map</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('Hashtable')">
+                <div class="imp-rank">13</div>
+                <div class="imp-info">
+                  <div class="imp-name">Hashtable</div>
+                  <div class="imp-tag">Map</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Column 2: Helpers / Interfaces -->
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1.5rem; font-weight: 700;">Utility Classes & OOP Interfaces</h3>
+            <div class="imp-list-container">
+              <div class="imp-item" onclick="selectCollectionAndOpen('CollectionsUtility')">
+                <div class="imp-rank" style="background:rgba(53,130,246,0.1); color:var(--accent);">U</div>
+                <div class="imp-info">
+                  <div class="imp-name">Collections Utility Class</div>
+                  <div class="imp-tag" style="background:rgba(53,130,246,0.08); border-color:rgba(53,130,246,0.2); color:var(--accent);">Helper</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('Iterator')">
+                <div class="imp-rank" style="background:rgba(53,130,246,0.1); color:var(--accent);">I</div>
+                <div class="imp-info">
+                  <div class="imp-name">Iterator</div>
+                  <div class="imp-tag" style="background:rgba(53,130,246,0.08); border-color:rgba(53,130,246,0.2); color:var(--accent);">Interface</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('Comparable')">
+                <div class="imp-rank" style="background:rgba(53,130,246,0.1); color:var(--accent);">C</div>
+                <div class="imp-info">
+                  <div class="imp-name">Comparable</div>
+                  <div class="imp-tag" style="background:rgba(53,130,246,0.08); border-color:rgba(53,130,246,0.2); color:var(--accent);">Interface</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <div class="imp-item" onclick="selectCollectionAndOpen('Comparator')">
+                <div class="imp-rank" style="background:rgba(53,130,246,0.1); color:var(--accent);">C</div>
+                <div class="imp-info">
+                  <div class="imp-name">Comparator</div>
+                  <div class="imp-tag" style="background:rgba(53,130,246,0.08); border-color:rgba(53,130,246,0.2); color:var(--accent);">Interface</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+            
+            <div style="margin-top: 2rem; background:rgba(255,161,22,0.05); border:1px solid rgba(255,161,22,0.15); padding:1rem; border-radius:var(--radius-md);">
+              <h4 style="font-size:0.9rem; color:var(--primary); margin-bottom:6px; font-weight:700;">Leetcode Tip:</h4>
+              <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.5;">When coding under time pressure, use `HashMap` for counts/frequencies and `PriorityQueue` for top-K elements problems. Always specify heap type via lambda expressions.</p>
+            </div>
+          </div>
+
+          <!-- Collections & Map Hierarchy -->
+          <div class="glass-card" style="grid-column: span 2;">
+            <h3 style="margin-bottom: 1rem; font-weight: 700;">Java Collections Framework Hierarchy</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              Visual layout of the interfaces and classes within the `java.util` package as outlined in the learning syllabus.
+            </p>
+            <pre style="font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.45; color: #eff1f6; background: #1e1e1e; padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); overflow-x: auto; white-space: pre;">Iterable
+   │
+Collection (Interface)
+├── List
+│   ├── ArrayList
+│   ├── LinkedList
+│   └── Vector
+│        └── Stack
+│
+├── Set
+│   ├── HashSet
+│   ├── LinkedHashSet
+│   └── TreeSet
+│
+└── Queue
+    ├── PriorityQueue
+    ├── ArrayDeque
+    └── LinkedList
+
+Map (Separate Interface)
+├── HashMap
+├── LinkedHashMap
+├── TreeMap
+├── Hashtable
+└── WeakHashMap</pre>
+          </div>
+
+          <!-- Time Complexity Cheat Sheet -->
+          <div class="glass-card" style="grid-column: span 2; overflow-x: auto;">
+            <h3 style="margin-bottom: 1rem; font-weight: 700;">Java Collections Time Complexity Cheat Sheet</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              Quick reference guide for time complexities of core methods across collection types.
+            </p>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-weight: 600;">
+                  <th style="padding: 10px 8px;">Collection</th>
+                  <th style="padding: 10px 8px;">Add</th>
+                  <th style="padding: 10px 8px;">Remove</th>
+                  <th style="padding: 10px 8px;">Search</th>
+                  <th style="padding: 10px 8px;">Access</th>
+                  <th style="padding: 10px 8px;">Ordered</th>
+                  <th style="padding: 10px 8px;">Duplicate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">ArrayList</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)*</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">LinkedList</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(n)</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">Vector</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)*</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">Stack</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1) (top)</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">HashSet</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; color: var(--text-muted);">❌</td>
+                  <td style="padding: 10px 8px; color: var(--text-muted);">❌</td>
+                  <td style="padding: 10px 8px; color: var(--text-muted);">❌</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">LinkedHashSet</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; color: var(--text-muted);">❌</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                  <td style="padding: 10px 8px; color: var(--text-muted);">❌</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">TreeSet</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(log n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(log n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(log n)</td>
+                  <td style="padding: 10px 8px; color: var(--text-muted);">❌</td>
+                  <td style="padding: 10px 8px;">Sorted</td>
+                  <td style="padding: 10px 8px; color: var(--text-muted);">❌</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">PriorityQueue</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(log n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(log n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">Top: O(1)</td>
+                  <td style="padding: 10px 8px;">Heap</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">ArrayDeque</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">Ends: O(1)</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                  <td style="padding: 10px 8px;">✅</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">HashMap</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">By key: O(1)</td>
+                  <td style="padding: 10px 8px; color: var(--text-muted);">❌</td>
+                  <td style="padding: 10px 8px;">Keys unique</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">LinkedHashMap</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(1)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">By key: O(1)</td>
+                  <td style="padding: 10px 8px;">Insertion order</td>
+                  <td style="padding: 10px 8px;">Keys unique</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color);">
+                  <td style="padding: 10px 8px; font-weight: 600;">TreeMap</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(log n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(log n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">O(log n)</td>
+                  <td style="padding: 10px 8px; font-family: var(--font-mono);">By key: O(log n)</td>
+                  <td style="padding: 10px 8px;">Sorted keys</td>
+                  <td style="padding: 10px 8px;">Keys unique</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- View: Core Collections -->
+      <section id="view-collections" class="view-section">
+        <div class="collections-grid" id="collections-list-grid">
+          <!-- Cards injected dynamically via javascript -->
+        </div>
+        
+        <!-- Detail Drawer Panel (visible when collection card is clicked) -->
+        <div id="collection-drawer" class="glass-card" style="display:none; margin-top: 1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; border-bottom:1px solid var(--border-color); padding-bottom:1rem;">
+            <div style="display:flex; align-items:center; gap:16px;">
+              <div class="coll-icon-box" id="drawer-icon-box" style="width:40px; height:40px;"></div>
+              <h2 id="drawer-title" style="font-size:1.75rem; font-weight:800;">Collection Details</h2>
+            </div>
+            <button class="btn btn-secondary" onclick="closeDrawer()" style="padding:6px 12px; font-size:0.85rem;">✕ Close</button>
+          </div>
+          
+          <div class="details-container">
+            <!-- Left panel: List of methods -->
+            <div>
+              <h3 style="margin-bottom: 1rem; font-size: 1.1rem; font-weight: 700;">Essential Leetcode Methods</h3>
+              <div class="method-list" id="drawer-methods-list">
+                <!-- Methods injected dynamically -->
+              </div>
+            </div>
+            
+            <!-- Right panel: Code View -->
+            <div class="code-panel">
+              <div class="code-header">
+                <div class="code-title">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                  <span>Code Snippet</span>
+                </div>
+                <button class="copy-btn" id="btn-copy-code" onclick="copyCodeFromPanel()">
+                  <svg xmlns="http://www.w3.org/2000/svg" style="width:14px; height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m-5 4h5m-5 4h5m-2 5h2" />
+                  </svg>
+                  Copy Code
+                </button>
+              </div>
+              <div class="code-body">
+                <pre><code id="code-snippet-area">Select a method to view its syntax and usage...</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: PQ & Comparators -->
+      <section id="view-comparators" class="view-section">
+        <div class="glass-card">
+          <h2 style="font-weight:800; font-size:1.75rem; margin-bottom:12px;">PriorityQueue Comparator Builder</h2>
+          <p style="color:var(--text-secondary); margin-bottom:2rem;">PriorityQueue in Java is a <strong>Min-Heap</strong> by default. For Max-Heaps, intervals sorting, or custom object layouts, you must define custom comparators. Use the builder below to generate Leetcode-ready comparator syntax.</p>
+          
+          <div class="comp-builder">
+            <!-- Builder settings -->
+            <div>
+              <div class="form-group">
+                <label>1. Select Data Type</label>
+                <div class="radio-group" id="pq-type-group">
+                  <div class="radio-item active" onclick="selectPQType('integer')">
+                    <input type="radio" name="pq-type" checked>
+                    <div class="radio-content">
+                      <span class="radio-title">Integer</span>
+                      <span class="radio-desc">Standard numeric min/max heap structure</span>
+                    </div>
+                  </div>
+                  <div class="radio-item" onclick="selectPQType('array')">
+                    <input type="radio" name="pq-type">
+                    <div class="radio-content">
+                      <span class="radio-title">Array (int[])</span>
+                      <span class="radio-desc">Used for intervals, coordinate pairs, or graphs</span>
+                    </div>
+                  </div>
+                  <div class="radio-item" onclick="selectPQType('custom')">
+                    <input type="radio" name="pq-type">
+                    <div class="radio-content">
+                      <span class="radio-title">Custom Class (Student)</span>
+                      <span class="radio-desc">Object sorting based on properties</span>
+                    </div>
+                  </div>
+                  <div class="radio-item" onclick="selectPQType('string')">
+                    <input type="radio" name="pq-type">
+                    <div class="radio-content">
+                      <span class="radio-title">String</span>
+                      <span class="radio-desc">Lexicographical comparisons (alphabetical)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Dynamic sub-options -->
+              <div class="form-group" id="pq-options-container">
+                <label>2. Configure Sort Order</label>
+                <div class="radio-group" id="pq-sort-options">
+                  <!-- Injected via Javascript -->
+                </div>
+              </div>
+            </div>
+            
+            <!-- Code output and tree visualizer -->
+            <div style="display:flex; flex-direction:column; gap:1.5rem;">
+              <div class="code-panel" style="max-height: 250px;">
+                <div class="code-header">
+                  <div class="code-title">Generated Java Code</div>
+                  <button class="copy-btn" onclick="copyPQCode()">Copy</button>
+                </div>
+                <div class="code-body" style="padding:1rem 1.5rem; font-size:0.85rem;">
+                  <pre><code id="pq-code-area">PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();</code></pre>
+                </div>
+              </div>
+              
+              <!-- Tree / Heap visualization -->
+              <div class="tree-preview">
+                <h4>Heap Sorting Layout</h4>
+                <div class="tree-nodes-container" id="pq-tree-container">
+                  <!-- Visual tree nodes injected dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- PriorityQueue Templates & Use Cases -->
+          <div class="glass-card" style="margin-top: 1.5rem;">
+            <h2 style="font-weight:800; font-size:1.5rem; margin-bottom:12px; color:var(--primary);">PriorityQueue Templates & Use Cases</h2>
+            <p style="color:var(--text-secondary); margin-bottom:2rem;">Core interview templates for PriorityQueue, covering heaps, object states, top-K selection, and Dijkstra's algorithm.</p>
+            
+            <div class="details-container">
+              <!-- Left panel: List of PQ Templates -->
+              <div>
+                <h3 style="margin-bottom: 1rem; font-size: 1.1rem; font-weight: 700;">PQ Templates (1-10)</h3>
+                <div class="method-list" id="pq-template-list">
+                  <div class="method-item active" onclick="selectPQTemplate(1)">
+                    <div class="method-header">
+                      <span class="method-name">1. Min Heap (Default)</span>
+                    </div>
+                    <div class="method-desc">Retrieves elements in natural ascending order.</div>
+                  </div>
+                  <div class="method-item" onclick="selectPQTemplate(2)">
+                    <div class="method-header">
+                      <span class="method-name">2. Max Heap</span>
+                    </div>
+                    <div class="method-desc">Retrieves elements in descending order.</div>
+                  </div>
+                  <div class="method-item" onclick="selectPQTemplate(3)">
+                    <div class="method-header">
+                      <span class="method-name">3. Custom Comparator (Pairs)</span>
+                    </div>
+                    <div class="method-desc">Orders int[] pairs based on first element ascending.</div>
+                  </div>
+                  <div class="method-item" onclick="selectPQTemplate(4)">
+                    <div class="method-header">
+                      <span class="method-name">4. Sort by Second Value</span>
+                    </div>
+                    <div class="method-desc">Orders int[] pairs based on second element.</div>
+                  </div>
+                  <div class="method-item" onclick="selectPQTemplate(5)">
+                    <div class="method-header">
+                      <span class="method-name">5. Max Heap of Pairs</span>
+                    </div>
+                    <div class="method-desc">Orders int[] pairs descending using Integer.compare.</div>
+                  </div>
+                  <div class="method-item" onclick="selectPQTemplate(6)">
+                    <div class="method-header">
+                      <span class="method-name">6. Store Objects</span>
+                    </div>
+                    <div class="method-desc">Queueing custom object classes with properties.</div>
+                  </div>
+                  <div class="method-item" onclick="selectPQTemplate(7)">
+                    <div class="method-header">
+                      <span class="method-name">7. Dijkstra Template</span>
+                    </div>
+                    <div class="method-desc">SSSP priority queue processing template.</div>
+                  </div>
+                  <div class="method-item" onclick="selectPQTemplate(8)">
+                    <div class="method-header">
+                      <span class="method-name">8. K Largest Elements</span>
+                    </div>
+                    <div class="method-desc">Maintains min heap of size K to track largest elements.</div>
+                  </div>
+                  <div class="method-item" onclick="selectPQTemplate(9)">
+                    <div class="method-header">
+                      <span class="method-name">9. K Smallest Elements</span>
+                    </div>
+                    <div class="method-desc">Maintains max heap of size K to track smallest elements.</div>
+                  </div>
+                  <div class="method-item" onclick="selectPQTemplate(10)">
+                    <div class="method-header">
+                      <span class="method-name">10. Useful Methods</span>
+                    </div>
+                    <div class="method-desc">Summary of all essential PQ helper methods.</div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Right panel: Code View -->
+              <div class="code-panel">
+                <div class="code-header">
+                  <div class="code-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                    <span id="pq-template-title">Min Heap (Default)</span>
+                  </div>
+                  <button class="copy-btn" id="btn-copy-pq-template" onclick="copyPQTemplateCode()">
+                    Copy Template
+                  </button>
+                </div>
+                <div class="code-body">
+                  <pre><code id="pq-template-code-area">Select a PriorityQueue template...</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comparators You Should Memorize -->
+            <div style="margin-top: 2.5rem; border-top: 1px solid var(--border-color); padding-top: 2rem;">
+              <h3 style="margin-bottom: 1rem; font-weight: 700; color: var(--secondary);">Comparators You Should Memorize</h3>
+              <div class="conversion-matrix">
+                <div class="conv-card">
+                  <div class="conv-title">Min Heap <span class="conv-badge">Integer</span></div>
+                  <div class="conv-expr">PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;();</div>
+                </div>
+                <div class="conv-card">
+                  <div class="conv-title">Max Heap <span class="conv-badge">Integer</span></div>
+                  <div class="conv-expr">PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(Collections.reverseOrder());</div>
+                </div>
+                <div class="conv-card">
+                  <div class="conv-title">Pair by First Element <span class="conv-badge">int[]</span></div>
+                  <div class="conv-expr">PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;((a, b) -> Integer.compare(a[0], b[0]));</div>
+                </div>
+                <div class="conv-card">
+                  <div class="conv-title">Pair by Second Element <span class="conv-badge">int[]</span></div>
+                  <div class="conv-expr">PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;((a, b) -> Integer.compare(a[1], b[1]));</div>
+                </div>
+                <div class="conv-card" style="grid-column: span 2;">
+                  <div class="conv-title">Object Comparator <span class="conv-badge">Custom</span></div>
+                  <div class="conv-expr">PriorityQueue&lt;Pair&gt; pq = new PriorityQueue&lt;&gt;(Comparator.comparingInt(a -> a.dist));</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: DS Visualizer -->
+      <section id="view-visualizer" class="view-section">
+        <div class="glass-card visualizer-card">
+          <h2 style="font-weight:800; font-size:1.75rem;">Interactive Data Structure Visualizer</h2>
+          <p style="color:var(--text-secondary); margin-top:-10px;">Click operations to see how the underlying Java collection behaves in memory during DSA runs.</p>
+          
+          <div class="vis-controls">
+            <div class="vis-select-box">
+              <label for="vis-ds-select">Select Structure</label>
+              <select id="vis-ds-select" onchange="onVisualizerChange()">
+                <option value="arraylist">ArrayList (Dynamic Array)</option>
+                <option value="stack">Stack (LIFO)</option>
+                <option value="queue">Queue (FIFO LinkedList)</option>
+                <option value="deque">Deque (Double Ended ArrayDeque)</option>
+                <option value="pq_min">PriorityQueue (Min-Heap)</option>
+                <option value="pq_max">PriorityQueue (Max-Heap)</option>
+                <option value="hashmap">HashMap (Bucket Chaining)</option>
+              </select>
+            </div>
+            
+            <div class="vis-select-box">
+              <label for="vis-input-val">Value / Key</label>
+              <input type="number" id="vis-input-val" class="vis-input" value="10" min="0" max="999">
+            </div>
+            
+            <!-- Extra key-value input fields if needed for HashMap -->
+            <div class="vis-select-box" id="vis-val-container" style="display:none;">
+              <label for="vis-input-map-val">Value (String)</label>
+              <input type="text" id="vis-input-map-val" class="vis-input" style="width:100px; text-align:left;" value="A">
+            </div>
+            
+            <div class="vis-actions" id="vis-actions-container">
+              <!-- Injected by JavaScript based on selected structure -->
+            </div>
+          </div>
+          
+          <div class="vis-canvas-outer" style="position:relative;">
+            <svg id="vis-svg-connections" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; display: none;"></svg>
+            <div class="vis-canvas" id="vis-canvas">
+              <!-- Animated visual nodes -->
+            </div>
+            <div class="vis-status-msg">
+              <span id="vis-status-indicator"></span>
+              <p id="vis-status-text">Initialize a collection to begin visual tracking.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: String & Char conversions -->
+      <section id="view-conversions" class="view-section">
+        <div class="glass-card">
+          <h2 style="font-weight:800; font-size:1.75rem; margin-bottom:12px;">String, Char & Builder Conversions</h2>
+          <p style="color:var(--text-secondary); margin-bottom:2rem;">One of the most common pitfalls in Java Leetcode solutions is converting between String/Char/Int types. Here is a matrix of the exact methods from pages 5 & 6 of the notes.</p>
+          
+          <div class="conversion-matrix">
+            <div class="conv-card">
+              <div class="conv-title">String to Char Array <span class="conv-badge">O(N)</span></div>
+              <div class="conv-expr">char[] arr = str.toCharArray();</div>
+            </div>
+            <div class="conv-card">
+              <div class="conv-title">Char Array to String <span class="conv-badge">O(N)</span></div>
+              <div class="conv-expr">String str = new String(arr);</div>
+            </div>
+            <div class="conv-card">
+              <div class="conv-title">String to Integer <span class="conv-badge">O(N)</span></div>
+              <div class="conv-expr">int num = Integer.parseInt(str);</div>
+            </div>
+            <div class="conv-card">
+              <div class="conv-title">Integer to String <span class="conv-badge">O(N)</span></div>
+              <div class="conv-expr">String str = String.valueOf(x);</div>
+            </div>
+            <div class="conv-card">
+              <div class="conv-title">Char to Number <span class="conv-badge">O(1)</span></div>
+              <div class="conv-expr">int num = ch - '0';</div>
+            </div>
+            <div class="conv-card">
+              <div class="conv-title">Number to Char <span class="conv-badge">O(1)</span></div>
+              <div class="conv-expr">char ch = (char)(num + '0');</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="details-container">
+          <!-- String methods -->
+          <div class="glass-card">
+            <h3 style="font-weight:700; font-size:1.25rem; margin-bottom:1.5rem; color:var(--secondary);">Core String Methods</h3>
+            <div class="method-list">
+              <div class="method-item" onclick="showConvCode('str_charAt')">
+                <div class="method-header">
+                  <span class="method-name">charAt(int index)</span>
+                  <span class="method-complexity">O(1)</span>
+                </div>
+                <div class="method-desc">Returns character at the specified index.</div>
+              </div>
+              <div class="method-item" onclick="showConvCode('str_substring')">
+                <div class="method-header">
+                  <span class="method-name">substring(int start, int end)</span>
+                  <span class="method-complexity">O(N)</span>
+                </div>
+                <div class="method-desc">Returns substring from start to end (exclusive).</div>
+              </div>
+              <div class="method-item" onclick="showConvCode('str_split')">
+                <div class="method-header">
+                  <span class="method-name">split(String regex)</span>
+                  <span class="method-complexity">O(N)</span>
+                </div>
+                <div class="method-desc">Splits the string into an array based on regular expression.</div>
+              </div>
+              <div class="method-item" onclick="showConvCode('str_contains')">
+                <div class="method-header">
+                  <span class="method-name">contains(CharSequence s)</span>
+                  <span class="method-complexity">O(N*M)</span>
+                </div>
+                <div class="method-desc">Checks if the string contains the specified sequence.</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- StringBuilder / Character methods -->
+          <div class="glass-card">
+            <h3 style="font-weight:700; font-size:1.25rem; margin-bottom:1.5rem; color:var(--accent);">StringBuilder & Character Utilities</h3>
+            <div class="method-list">
+              <div class="method-item" onclick="showConvCode('sb_append')">
+                <div class="method-header">
+                  <span class="method-name">sb.append(val)</span>
+                  <span class="method-complexity">O(1) amortized</span>
+                </div>
+                <div class="method-desc">Appends values to the end of the StringBuilder.</div>
+              </div>
+              <div class="method-item" onclick="showConvCode('sb_reverse')">
+                <div class="method-header">
+                  <span class="method-name">sb.reverse()</span>
+                  <span class="method-complexity">O(N)</span>
+                </div>
+                <div class="method-desc">Reverses the character sequence in-place.</div>
+              </div>
+              <div class="method-item" onclick="showConvCode('char_isdigit')">
+                <div class="method-header">
+                  <span class="method-name">Character.isDigit(char ch)</span>
+                  <span class="method-complexity">O(1)</span>
+                </div>
+                <div class="method-desc">Utility to check if a character is a digit [0-9].</div>
+              </div>
+              <div class="method-item" onclick="showConvCode('char_isletter')">
+                <div class="method-header">
+                  <span class="method-name">Character.isLetter(char ch)</span>
+                  <span class="method-complexity">O(1)</span>
+                </div>
+                <div class="method-desc">Utility to check if a character is an alphabetical letter.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrays & Collections Conversions -->
+          <div class="glass-card">
+            <h3 style="font-weight:700; font-size:1.25rem; margin-bottom:1.5rem; color:var(--success);">Arrays & Collections Conversions</h3>
+            <div class="method-list">
+              <div class="method-item" onclick="showConvCode('arr_to_list')">
+                <div class="method-header">
+                  <span class="method-name">Array -> List</span>
+                  <span class="method-complexity">O(N)</span>
+                </div>
+                <div class="method-desc">Converts primitive or object arrays to Lists.</div>
+              </div>
+              <div class="method-item" onclick="showConvCode('list_to_arr')">
+                <div class="method-header">
+                  <span class="method-name">List -> Array</span>
+                  <span class="method-complexity">O(N)</span>
+                </div>
+                <div class="method-desc">Converts Lists to primitive or object arrays.</div>
+              </div>
+              <div class="method-item" onclick="showConvCode('set_to_list')">
+                <div class="method-header">
+                  <span class="method-name">Set &lt;-&gt; List</span>
+                  <span class="method-complexity">O(N)</span>
+                </div>
+                <div class="method-desc">Converts between Sets and Lists (filtering duplicates).</div>
+              </div>
+              <div class="method-item" onclick="showConvCode('map_to_list')">
+                <div class="method-header">
+                  <span class="method-name">Map -> Lists</span>
+                  <span class="method-complexity">O(N)</span>
+                </div>
+                <div class="method-desc">Extracts Map keys or values to ArrayLists.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Expanded conversion details panel -->
+        <div id="conversion-drawer" class="glass-card" style="display:none; margin-top: 1rem;">
+          <div class="code-panel">
+            <div class="code-header">
+              <div class="code-title" id="conv-drawer-title">Syntax View</div>
+              <button class="copy-btn" onclick="copyConvCode()">Copy</button>
+            </div>
+            <div class="code-body">
+              <pre><code id="conv-code-area">...</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Active Recall Quiz -->
+      <section id="view-quiz" class="view-section">
+        <div class="dashboard-grid">
+          <!-- Quiz Area -->
+          <div class="glass-card" style="grid-column: span 1;">
+            <h2 style="font-weight:800; font-size:1.75rem; margin-bottom:12px;">Active Recall Flashcards</h2>
+            <p style="color:var(--text-secondary); margin-bottom:2rem;">Flip the cards to test your memory on collection implementations, time complexities, and syntaxes.</p>
+            
+            <div class="flashcards-container">
+              <div class="flashcard" onclick="flipCard(this)">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <span>PriorityQueue Sorting</span>
+                    <h4>How is a PriorityQueue ordered in Java by default?</h4>
+                  </div>
+                  <div class="flashcard-back">
+                    <p>Min-Heap</p>
+                    <span>Elements are sorted in ascending order. The smallest element is at the root.</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flashcard" onclick="flipCard(this)">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <span>TreeMap vs HashMap</span>
+                    <h4>What is the difference in time complexity for containsKey()?</h4>
+                  </div>
+                  <div class="flashcard-back">
+                    <p>HashMap is O(1)<br>TreeMap is O(log N)</p>
+                    <span>TreeMap is self-balancing (Red-Black Tree), offering logarithmic guarantees.</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flashcard" onclick="flipCard(this)">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <span>Stack Alternative</span>
+                    <h4>Which class should be preferred over Stack class in Java?</h4>
+                  </div>
+                  <div class="flashcard-back">
+                    <p>ArrayDeque / Deque</p>
+                    <span>Deque q = new ArrayDeque();<br>Stack class is synchronized/vector-based (slow).</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flashcard" onclick="flipCard(this)">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <span>LinkedHashMap Cache</span>
+                    <h4>How can you build an LRU cache using Java Collections?</h4>
+                  </div>
+                  <div class="flashcard-back">
+                    <p>LinkedHashMap</p>
+                    <span>Override removeEldestEntry() and initialize with access-order set to true.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flashcard" onclick="flipCard(this)">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <span>Primitive Sorting</span>
+                    <h4>Can you sort a primitive int[] array descending using custom Comparator?</h4>
+                  </div>
+                  <div class="flashcard-back">
+                    <p>No</p>
+                    <span>Comparators require Object wrappers. Box to Integer[] or sort and reverse manually.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flashcard" onclick="flipCard(this)">
+                <div class="flashcard-inner">
+                  <div class="flashcard-front">
+                    <span>TreeMap Range Query</span>
+                    <h4>What is the difference between lower(x) and floor(x)?</h4>
+                  </div>
+                  <div class="flashcard-back">
+                    <p>lower is &lt; x<br>floor is &lt;= x</p>
+                    <span>Both search a self-balancing binary search tree in O(log N) time.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Multiple Choice Quiz Module -->
+          <div class="glass-card" style="grid-column: span 1;">
+            <div class="quiz-box" id="quiz-box">
+              <div class="quiz-header">
+                <h3 style="font-weight: 700;">Leetcode Collections Quiz</h3>
+                <span id="quiz-q-count" style="font-size:0.85rem; color:var(--text-secondary);">Question 1 of 5</span>
+              </div>
+              
+              <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quiz-progress"></div>
+              </div>
+              
+              <div class="quiz-question" id="quiz-question-text">
+                Which collection guarantees log(N) time complexity for additions, removals, and lookup, and keeps elements sorted?
+              </div>
+              
+              <div class="quiz-options" id="quiz-options-container">
+                <!-- Buttons injected dynamically -->
+              </div>
+              
+              <div class="quiz-footer">
+                <span style="font-size:0.85rem; color:var(--text-muted);">Test your speed</span>
+                <button class="btn btn-primary" id="btn-next-question" onclick="nextQuizQuestion()" style="display:none;">Next Question ➔</button>
+              </div>
+            </div>
+          </div>
+      </section>
+
+      <!-- View: Handwritten Notes Reader -->
+      <section id="view-handwritten" class="view-section">
+        <div class="glass-card" style="height: calc(100vh - 180px); display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 1px solid var(--border-color);">
+          <div style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.25);">
+            <div>
+              <h2 style="font-weight:800; font-size:1.3rem; color:var(--primary); margin-bottom: 2px;">Handwritten Notes PDF Reader</h2>
+              <p style="color:var(--text-secondary); font-size:0.8rem;">Browse your original handwritten notes and sheets in the interactive document reader below.</p>
+            </div>
+            <a href="/handwritten_notes.pdf" download="Java_DSA_Handwritten_Notes.pdf" class="btn btn-primary" style="padding: 6px 12px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width:14px; height:14px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Download PDF
+            </a>
+          </div>
+          <div style="flex: 1; width: 100%; height: 100%;">
+            <iframe src="/handwritten_notes.pdf" width="100%" height="100%" style="border: none;"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: About Creator -->
+      <section id="view-about" class="view-section">
+        <div class="profile-container">
+          
+          <!-- Left Col: Avatar Card & Social links -->
+          <div class="glass-card profile-sidebar-card">
+            <div class="profile-header-avatar">
+              <img src="/mypic.jpg" alt="Vijay Prasad" class="profile-img">
+              <span class="active-pulse"></span>
+            </div>
+            
+            <h2 style="font-weight: 800; font-size: 1.6rem; text-align: center; margin-top: 1rem; color: var(--primary);">Vijay Prasad</h2>
+            <p style="color: var(--text-secondary); text-align: center; font-size: 0.9rem; margin-top: 4px; font-weight: 500;">Software Engineer / Backend Developer</p>
+            <p style="color: var(--text-muted); text-align: center; font-size: 0.8rem; margin-top: 2px;">📍 Mysore, Karnataka, India</p>
+            
+            <div class="social-links-grid" style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 10px; width: 100%;">
+              <a href="https://github.com/Vijayprasad2006" target="_blank" class="social-link-item">
+                <span class="social-icon">🐙</span>
+                <span>github.com/Vijayprasad2006</span>
+              </a>
+              <a href="https://linkedin.com/in/vijay-prasad-2bb6a4308" target="_blank" class="social-link-item">
+                <span class="social-icon">💼</span>
+                <span>linkedin.com/in/vijay-prasad-2bb6a4308</span>
+              </a>
+              <a href="https://youtube.com/@coffeebiteswithvijay" target="_blank" class="social-link-item">
+                <span class="social-icon">☕</span>
+                <span>@coffeebiteswithvijay</span>
+              </a>
+              <a href="https://leetcode.com/u/Vijayprasadtengli" target="_blank" class="social-link-item">
+                <span class="social-icon">💡</span>
+                <span>leetcode.com/Vijayprasadtengli</span>
+              </a>
+              <a href="mailto:vijayprasad.h2006@gmail.com" class="social-link-item">
+                <span class="social-icon">✉️</span>
+                <span>vijayprasad.h2006@gmail.com</span>
+              </a>
+            </div>
+
+            <a href="/resume.pdf" download="Vijay_Prasad_Resume.pdf" class="btn btn-primary" style="width:100%; margin-top: 2rem; padding: 12px; display:flex; justify-content:center; align-items:center; gap:8px;">
+              <svg xmlns="http://www.w3.org/2000/svg" style="width:16px; height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Download PDF Resume
+            </a>
+          </div>
+
+          <!-- Right Col: Experience, Projects, Education -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem; flex: 1;">
+            
+            <!-- About Me Bio -->
+            <div class="glass-card">
+              <h3 style="font-weight: 800; font-size: 1.3rem; margin-bottom: 1rem; color: var(--secondary);">Technical Overview</h3>
+              <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem;">
+                Aspiring software engineer specializing in backend engineering, distributed services, and cloud integrations. Active open-source contributor and technical mentor helping peers level up in algorithms, system design, and AI workflows.
+              </p>
+            </div>
+
+            <!-- Technical Skills Matrix -->
+            <div class="glass-card">
+              <h3 style="font-weight: 800; font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--secondary);">Technical Skills</h3>
+              
+              <div class="skills-block-container">
+                <div class="skills-category-row">
+                  <span class="skills-cat-title">Languages</span>
+                  <div class="skills-tags-wrap">
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">C</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">HTML/CSS</span>
+                  </div>
+                </div>
+                <div class="skills-category-row">
+                  <span class="skills-cat-title">Frameworks</span>
+                  <div class="skills-tags-wrap">
+                    <span class="skill-tag">Spring Boot</span>
+                    <span class="skill-tag">Django</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">NumPy</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">Scikit-learn</span>
+                  </div>
+                </div>
+                <div class="skills-category-row">
+                  <span class="skills-cat-title">Cloud & DB</span>
+                  <div class="skills-tags-wrap">
+                    <span class="skill-tag">AWS</span>
+                    <span class="skill-tag">Supabase</span>
+                    <span class="skill-tag">Firebase</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">Redis (Caching)</span>
+                  </div>
+                </div>
+                <div class="skills-category-row">
+                  <span class="skills-cat-title">AI & RAG</span>
+                  <div class="skills-tags-wrap">
+                    <span class="skill-tag">LangChain</span>
+                    <span class="skill-tag">Spring AI</span>
+                    <span class="skill-tag">FAISS Vector DB</span>
+                    <span class="skill-tag">Computer Vision</span>
+                    <span class="skill-tag">LLM Fine-Tuning</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="glass-card">
+              <h3 style="font-weight: 800; font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--secondary);">Key Projects</h3>
+              <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <div class="project-entry-card">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                    <h4 style="font-weight:700; color:var(--text-primary);">Full-Stack E-Commerce Platform</h4>
+                    <span class="project-badge">Live on AWS</span>
+                  </div>
+                  <p style="color:var(--text-muted); font-size:0.75rem; margin-top:2px;">React, Spring Boot, AWS ECS, S3, API Gateway, SNS, SQS, Cognito, Redis, Lambda, Stripe</p>
+                  <ul style="color:var(--text-secondary); font-size:0.85rem; padding-left:1.25rem; margin-top:8px; display:flex; flex-direction:column; gap:4px;">
+                    <li>Architected containerized microservices on AWS ECS with ALB, SQS/SNS event messaging, and Cognito auth.</li>
+                    <li>Integrated Stripe/Razorpay payment SDKs and cut API latency by 60% using Redis caching.</li>
+                  </ul>
+                </div>
+
+                <div class="project-entry-card">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                    <h4 style="font-weight:700; color:var(--text-primary);">LangChain (FAISS) RAG Bot & Spring AI Chatbots</h4>
+                    <span class="project-badge">AI / RAG</span>
+                  </div>
+                  <p style="color:var(--text-muted); font-size:0.75rem; margin-top:2px;">Python, LangChain, FAISS Vector DB, Java, Spring AI, LLMs</p>
+                  <ul style="color:var(--text-secondary); font-size:0.85rem; padding-left:1.25rem; margin-top:8px; display:flex; flex-direction:column; gap:4px;">
+                    <li>Engineered a Retrieval-Augmented Generation (RAG) system with FAISS and LangChain for precise semantic search.</li>
+                    <li>Developed production-ready context-aware Java chatbots using Spring AI to interface with large language models.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Achievements & Certifications -->
+            <div class="glass-card">
+              <h3 style="font-weight: 800; font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--secondary);">Achievements & Certifications</h3>
+              <ul style="color:var(--text-secondary); font-size:0.9rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:8px;">
+                <li>🏆 <strong>LeetCode Competitor:</strong> Solved 300+ DSA problems with a contest global ranking of 1400.</li>
+                <li>☀️ <strong>Google Summer of Code (GSoC):</strong> Ranked among the top 15,000 contributors globally (2024).</li>
+                <li>🎯 <strong>IEEE Blind Coding Winner:</strong> Won 2nd place globally in the IEEE Blind Coding Challenge (2024).</li>
+                <li>🛡️ <strong>CTF Runner Up:</strong> Finished 2nd place in the JSS Cyber Tech Club Capture the Flag cybersecurity contest (2024).</li>
+                <li>🎓 <strong>NPTEL / IIT Kanpur:</strong> Cloud Computing & Machine Learning Certifications (2025).</li>
+              </ul>
+            </div>
+            
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
